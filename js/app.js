@@ -8,7 +8,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Загрузка привычек из хранилища
     let habits = HabitStorage.getAll();
-    UI.renderHabits(habits);
+    let currentFilter = 'all';
+
+    /**
+     * Отрисовать привычки с учётом текущего фильтра и обновить статистику
+     */
+    function render() {
+        const filtered = currentFilter === 'all'
+            ? habits
+            : habits.filter(h => h.category === currentFilter);
+        UI.renderHabits(filtered);
+        UI.updateStats(habits);
+    }
+
+    render();
 
     // --- Добавление новой привычки ---
     const form = document.getElementById('habitForm');
@@ -31,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         habits = HabitStorage.add(habit);
-        UI.renderHabits(habits);
+        render();
         form.reset();
         nameInput.focus();
     });
@@ -43,14 +56,24 @@ document.addEventListener('DOMContentLoaded', () => {
             const id = e.target.dataset.id;
             const day = parseInt(e.target.dataset.day);
             habits = HabitStorage.toggleDay(id, day);
-            UI.renderHabits(habits);
+            render();
         }
 
         // Удаление привычки
         if (e.target.classList.contains('btn-delete')) {
             const id = e.target.dataset.id;
             habits = HabitStorage.remove(id);
-            UI.renderHabits(habits);
+            render();
+        }
+    });
+
+    // --- Фильтрация по категориям ---
+    document.getElementById('filterSection').addEventListener('click', (e) => {
+        if (e.target.classList.contains('filter-btn')) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+            currentFilter = e.target.dataset.filter;
+            render();
         }
     });
 

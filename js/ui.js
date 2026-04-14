@@ -100,6 +100,29 @@ const UI = {
     },
 
     /**
+     * Обновить блок статистики
+     * @param {Array} habits - массив всех привычек
+     */
+    updateStats(habits) {
+        const todayIndex = this.getCurrentDayIndex();
+        const total = habits.length;
+        const completedToday = habits.filter(h => h.days[todayIndex]).length;
+        
+        let totalChecks = 0;
+        let totalPossible = habits.length * 7;
+        habits.forEach(h => {
+            totalChecks += h.days.filter(Boolean).length;
+        });
+        const weeklyPercent = totalPossible > 0 
+            ? Math.round((totalChecks / totalPossible) * 100) 
+            : 0;
+
+        document.getElementById('totalHabits').textContent = total;
+        document.getElementById('completedToday').textContent = completedToday;
+        document.getElementById('weeklyProgress').textContent = weeklyPercent + '%';
+    },
+
+    /**
      * Инициализировать тему при загрузке
      */
     initTheme() {

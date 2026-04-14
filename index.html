@@ -22,6 +22,21 @@
             </button>
         </header>
 
+        <section class="stats-section" id="statsSection">
+            <div class="stat-card">
+                <span class="stat-number" id="totalHabits">0</span>
+                <span class="stat-label">Привычек</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completedToday">0</span>
+                <span class="stat-label">Выполнено сегодня</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="weeklyProgress">0%</span>
+                <span class="stat-label">Прогресс за неделю</span>
+            </div>
+        </section>
+
         <section class="add-habit-section">
             <form id="habitForm" class="habit-form">
                 <input type="text" id="habitName" placeholder="Название привычки..." required>
@@ -33,6 +48,14 @@
                 </select>
                 <button type="submit" class="btn-add">Добавить</button>
             </form>
+        </section>
+
+        <section class="filter-section" id="filterSection">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="health">🏥 Здоровье</button>
+            <button class="filter-btn" data-filter="study">📚 Учёба</button>
+            <button class="filter-btn" data-filter="sport">🏋️ Спорт</button>
+            <button class="filter-btn" data-filter="other">📌 Другое</button>
         </section>
 
         <section class="habits-list" id="habitsList">
